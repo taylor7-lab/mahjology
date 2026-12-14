@@ -3,204 +3,195 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f5ef">
 <title>Mahjology</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #f7f5ef;
-  color: #343b35;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 65px 20px 35px;
-}
-
-.logo {
-  font-family: Georgia, serif;
-  font-size: clamp(42px, 10vw, 58px);
-  font-weight: normal;
-  letter-spacing: -2px;
-  margin: 0;
-  color: #39483d;
-}
-
-.tagline {
-  margin: 13px 0 0;
-  color: #85877e;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  letter-spacing: 1.5px;
-}
-
-main {
-  width: min(100% - 36px, 540px);
-  margin: 25px auto 50px;
-}
-
-.welcome {
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-weight: normal;
-  margin: 0 0 28px;
-  color: #59675a;
-}
-
-.menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.menu-button {
-  min-height: 125px;
-  padding: 22px 12px;
-  border: 1px solid #e2dfd5;
-  border-radius: 17px;
-  background: #fffefa;
-  color: #39483d;
-  text-align: center;
-  cursor: pointer;
-  transition: transform .15s, background .15s;
-}
-
-.menu-button:active {
-  transform: scale(.97);
-  background: #eeeee5;
-}
-
-.menu-button .symbol {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 27px;
-  color: #899987;
-  margin-bottom: 12px;
-}
-
-.menu-button strong {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 19px;
-  font-weight: normal;
-}
-
-.menu-button small {
-  display: block;
-  margin-top: 7px;
-  color: #92938a;
-  font-size: 12px;
-}
-
-.extras {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin: 32px 0;
-}
-
-.extras button {
-  border: 0;
-  background: none;
-  color: #737c70;
-  font-size: 13px;
-  padding: 8px 0;
-  cursor: pointer;
-}
-
-.message {
-  display: none;
-  margin-top: 22px;
-  padding: 18px;
-  border-radius: 13px;
-  background: #eeeee6;
-  color: #59675a;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.message.show { display: block; }
-
-footer {
-  text-align: center;
-  color: #aaa99f;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 1px;
-  padding: 12px 0 30px;
-}
-
-@media (max-width: 360px) {
-  .menu { gap: 10px; }
-  .menu-button { min-height: 115px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#39443b;font-family:Arial,sans-serif}
+header{text-align:center;padding:38px 15px 24px}
+.logo{font:normal 48px Georgia,serif;letter-spacing:-2px;margin:0}
+.tagline{font:14px Georgia,serif;letter-spacing:1px;color:#85877e}
+main{max-width:540px;width:calc(100% - 32px);margin:20px auto 50px}
+h2{font:normal 22px Georgia,serif;text-align:center}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu-button{min-height:120px;border:1px solid #e2dfd5;border-radius:16px;background:#fffefa;color:#39483d;cursor:pointer}
+.symbol{display:block;font:27px Georgia,serif;color:#899987;margin-bottom:10px}
+.menu-button strong{display:block;font:normal 19px Georgia,serif}
+.menu-button small{display:block;margin-top:7px;color:#92938a}
+.extras{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:28px 0}
+.extras button,.back{border:0;background:none;color:#737c70;padding:10px;cursor:pointer}
+.hidden{display:none!important}
+.back{font-size:15px;padding:8px 0 18px}
+.section-title{font:normal 25px Georgia,serif;margin:0 0 8px}
+.sub{font-size:13px;color:#85877e;margin:0 0 18px}
+.preview{background:#e8e4d9;border:1px solid #d9d4c8;border-radius:18px;padding:18px;margin:18px 0}
+.table{height:190px;border-radius:12px;background:#a9b2a0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.table-inner{background:#f7f5efcc;border-radius:12px;padding:14px 18px;text-align:center}
+.table-inner span{font:20px Georgia,serif}
+.sample-tiles{display:flex;gap:5px;justify-content:center;margin-top:12px}
+.tile{height:48px;width:31px;border-radius:5px;background:#fffdf4;border:1px solid #d4d0c5;display:flex;align-items:center;justify-content:center;font:18px Georgia,serif;color:#526c56;box-shadow:0 2px 3px #7775}
+.tile.pink{background:#f1cbd5;color:#9b536c}
+.tile.blue{color:#557b9c}
+.tile.red{color:#a75c58}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.option{border:1px solid #e0ddd3;background:#fffefa;border-radius:12px;padding:14px 8px;color:#465348;cursor:pointer}
+.option.active{border:2px solid #81917e;background:#edf0e9}
+.upload{display:block;background:#fffefa;border:1px dashed #aaa99c;border-radius:12px;padding:15px;margin:12px 0;text-align:center;font-size:14px}
+.upload input{display:block;width:100%;margin-top:10px;font-size:13px}
+.save{width:100%;border:0;border-radius:12px;padding:16px;background:#586b59;color:white;font-size:16px;margin-top:12px}
+.note{text-align:center;color:#8b8b80;font-size:12px;margin-top:12px}
 </style>
 </head>
 <body>
-
 <header>
-  <h1 class="logo">Mahjology</h1>
-  <p class="tagline">Your Table. Your Game. Your Style.</p>
+<h1 class="logo">Mahjology</h1>
+<p class="tagline">Your Table. Your Game. Your Style.</p>
 </header>
 
 <main>
-  <h2 class="welcome">What would you like to play?</h2>
+<section id="home">
+<h2>What would you like to play?</h2>
+<div class="menu">
+<button class="menu-button" onclick="message('Play')"><span class="symbol">✧</span><strong>Play</strong><small>Start a game</small></button>
+<button class="menu-button" onclick="message('Practice')"><span class="symbol">◇</span><strong>Practice</strong><small>Play solo</small></button>
+<button class="menu-button" onclick="message('Siamese')"><span class="symbol">Ⅱ</span><strong>Siamese</strong><small>Two-player mode</small></button>
+<button class="menu-button" onclick="openTable()"><span class="symbol">❖</span><strong>My Table</strong><small>Make it yours</small></button>
+</div>
+<nav class="extras">
+<button onclick="message('Hand Card')">Hand Card</button>
+<button onclick="message('Tile Collection')">Tile Collection</button>
+<button onclick="message('Settings')">Settings</button>
+</nav>
+<div id="homeMessage" class="note"></div>
+</section>
 
-  <section class="menu">
-    <button class="menu-button" onclick="showMessage('Play')">
-      <span class="symbol">✧</span>
-      <strong>Play</strong>
-      <small>Start a game</small>
-    </button>
+<section id="custom" class="hidden">
+<button class="back" onclick="goHome()">← Back to Home</button>
+<h2 class="section-title">My Table</h2>
+<p class="sub">Make your Mahjong table your own.</p>
 
-    <button class="menu-button" onclick="showMessage('Practice')">
-      <span class="symbol">◇</span>
-      <strong>Practice</strong>
-      <small>Play solo</small>
-    </button>
+<div class="preview">
+<div class="table" id="tablePreview">
+<div class="table-inner">
+<span>Your Table</span>
+<div class="sample-tiles" id="tilePreview">
+<div class="tile">中</div><div class="tile">發</div><div class="tile">5</div><div class="tile">5</div><div class="tile">北</div>
+</div>
+</div>
+</div>
+<p class="note" id="previewNote">Your table preview updates as you customize.</p>
+</div>
 
-    <button class="menu-button" onclick="showMessage('Siamese')">
-      <span class="symbol">Ⅱ</span>
-      <strong>Siamese</strong>
-      <small>Two-player mode</small>
-    </button>
+<h3>Customize your table</h3>
+<div class="options">
+<button class="option" onclick="choose('mat','Sage Green',this)">Sage green mat</button>
+<button class="option" onclick="choose('mat','Cream',this)">Cream mat</button>
+<button class="option" onclick="choose('mat','Dusty Blue',this)">Dusty blue mat</button>
+<button class="option" onclick="choose('mat','Blush',this)">Blush mat</button>
+</div>
+<label class="upload">Upload a photo of your mat
+<input type="file" accept="image/*" onchange="uploadImage(event,'mat')">
+</label>
 
-    <button class="menu-button" onclick="showMessage('My Table')">
-      <span class="symbol">❖</span>
-      <strong>My Table</strong>
-      <small>Make it yours</small>
-    </button>
-  </section>
+<h3>Tile faces</h3>
+<div class="options">
+<button class="option" onclick="choose('tiles','Classic',this)">Classic</button>
+<button class="option" onclick="choose('tiles','Pastel',this)">Pastel</button>
+<button class="option" onclick="choose('tiles','Colorful',this)">Colorful</button>
+<button class="option" onclick="choose('tiles','Minimal',this)">Minimal</button>
+</div>
+<label class="upload">Upload a photo of your tiles
+<input type="file" accept="image/*" onchange="uploadImage(event,'tiles')">
+</label>
 
-  <nav class="extras">
-    <button onclick="showMessage('Hand Card')">Hand Card</button>
-    <button onclick="showMessage('Tile Collection')">Tile Collection</button>
-    <button onclick="showMessage('Settings')">Settings</button>
-  </nav>
+<h3>Tile backs</h3>
+<div class="options">
+<button class="option" onclick="choose('backs','White',this)">White</button>
+<button class="option" onclick="choose('backs','Pink',this)">Pink</button>
+<button class="option" onclick="choose('backs','Blue',this)">Blue</button>
+<button class="option" onclick="choose('backs','Green',this)">Green</button>
+</div>
+<label class="upload">Upload a photo of your tile backs
+<input type="file" accept="image/*" onchange="uploadImage(event,'backs')">
+</label>
 
-  <div class="message" id="message">
-    <strong id="messageTitle"></strong>
-    <br>
-    This feature is coming as we build Mahjology.
-  </div>
+<h3>Racks</h3>
+<div class="options">
+<button class="option" onclick="choose('racks','White',this)">White</button>
+<button class="option" onclick="choose('racks','Wood',this)">Natural wood</button>
+<button class="option" onclick="choose('racks','Pink',this)">Pink</button>
+<button class="option" onclick="choose('racks','Clear',this)">Clear</button>
+</div>
+<label class="upload">Upload a photo of your racks
+<input type="file" accept="image/*" onchange="uploadImage(event,'racks')">
+</label>
+
+<button class="save" onclick="saveTable()">Save My Table</button>
+<p class="note" id="saveNote">Your choices are saved on this device.</p>
+</section>
 </main>
 
-<footer>MAHJONG, YOUR WAY</footer>
-
 <script>
-function showMessage(name) {
-  document.getElementById("messageTitle").textContent = name;
-  document.getElementById("message").classList.add("show");
-}
-</script>
+const choices={mat:'Sage Green',tiles:'Classic',backs:'White',racks:'White'};
+const uploads={};
 
+function openTable(){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('custom').classList.remove('hidden');
+ updatePreview();
+}
+function goHome(){
+ document.getElementById('custom').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+}
+function message(name){
+ document.getElementById('homeMessage').textContent=name+' will be built next!';
+}
+function choose(type,value,button){
+ choices[type]=value;
+ button.parentElement.querySelectorAll('.option').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ updatePreview();
+}
+function uploadImage(event,type){
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=function(){
+  uploads[type]=reader.result;
+  updatePreview();
+ };
+ reader.readAsDataURL(file);
+}
+function updatePreview(){
+ const table=document.getElementById('tablePreview');
+ const colors={'Sage Green':'#a9b2a0','Cream':'#d9d1bd','Dusty Blue':'#9eafba','Blush':'#d9b8bb'};
+ table.style.backgroundColor=colors[choices.mat]||'#a9b2a0';
+ table.style.backgroundImage=uploads.mat?'url('+uploads.mat+')':'none';
+ const tiles=document.getElementById('tilePreview');
+ tiles.className='sample-tiles';
+ if(choices.tiles==='Pastel')tiles.innerHTML='<div class="tile pink">中</div><div class="tile blue">發</div><div class="tile pink">5</div><div class="tile blue">5</div><div class="tile">北</div>';
+ else if(choices.tiles==='Colorful')tiles.innerHTML='<div class="tile red">中</div><div class="tile">發</div><div class="tile blue">5</div><div class="tile pink">5</div><div class="tile">北</div>';
+ else tiles.innerHTML='<div class="tile">中</div><div class="tile">發</div><div class="tile">5</div><div class="tile">5</div><div class="tile">北</div>';
+ if(uploads.tiles)tiles.style.backgroundImage='url('+uploads.tiles+')';
+ document.getElementById('previewNote').textContent='Mat: '+choices.mat+' · Tiles: '+choices.tiles+' · Backs: '+choices.backs+' · Racks: '+choices.racks;
+}
+function saveTable(){
+ try{
+  localStorage.setItem('mahjologyChoices',JSON.stringify(choices));
+  localStorage.setItem('mahjologyUploads',JSON.stringify(uploads));
+  document.getElementById('saveNote').textContent='Your table has been saved on this device!';
+ }catch(e){
+  document.getElementById('saveNote').textContent='Some photos may be too large to save. Try smaller images.';
+ }
+}
+try{
+ const saved=localStorage.getItem('mahjologyChoices');
+ if(saved)Object.assign(choices,JSON.parse(saved));
+ const savedUploads=localStorage.getItem('mahjologyUploads');
+ if(savedUploads)Object.assign(uploads,JSON.parse(savedUploads));
+}catch(e){}
+</script>
 </body>
 </html>
