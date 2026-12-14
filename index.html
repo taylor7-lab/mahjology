@@ -4,121 +4,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8dce8">
+<meta name="theme-color" content="#f7f5ef">
 <title>Mahjology</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff7fa;color:#604b59;font-family:Arial,sans-serif}
-header{padding:18px 14px;text-align:center;background:#f8dce8}
-header h1{margin:0;font-family:Georgia,serif;font-size:30px;letter-spacing:1px}
-header p{margin:5px 0 0;font-size:12px}
-main{max-width:700px;margin:auto;padding:12px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px}
-button{border:0;border-radius:20px;padding:10px 14px;background:#e9c9dc;color:#604b59;font-weight:bold}
-button:active{transform:scale(.97)}
-.table{background:#a9c6b2;border:9px solid #e9c3d4;border-radius:28px;padding:12px;min-height:470px;box-shadow:inset 0 0 0 2px #f7e6ed}
-.seat{text-align:center;font-size:12px;font-weight:bold;margin:4px}
-.wall{display:flex;justify-content:center;gap:3px;margin:7px auto;flex-wrap:wrap;max-width:95%}
-.wall span{width:19px;height:26px;border-radius:4px;background:#f6dce8;border:1px solid #d9aabd;box-shadow:0 2px #c58da6}
-.middle{display:flex;align-items:center;justify-content:space-around;gap:5px;margin:12px 0}
-.side{writing-mode:vertical-rl;font-size:11px;font-weight:bold;letter-spacing:1px}
-.center{background:#d6e4d6;border:2px dashed #f6edf1;border-radius:18px;width:65%;min-height:150px;padding:10px;text-align:center}
-.center h3{font-family:Georgia,serif;margin:4px 0 8px;font-size:17px}
-.discards{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;min-height:85px}
-.tile{width:35px;height:49px;background:#fffdf8;border:1px solid #d7c9c1;border-radius:5px;box-shadow:0 3px #c9b9ae;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;color:#b45b80;cursor:pointer;flex-shrink:0}
-.tile small{font-size:8px;color:#777}
-.tile.selected{outline:3px solid #d77da5;transform:translateY(-5px)}
-.rackarea{background:#f4e7ed;border-radius:16px;padding:10px;margin-top:12px}
-.racktitle{display:flex;justify-content:space-between;font-size:12px;font-weight:bold;margin-bottom:9px}
-.rack{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;min-height:55px}
-.controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:12px}
-.controls button.primary{background:#d77da5;color:white}
-.status{text-align:center;font-size:12px;min-height:18px;margin-top:9px}
-footer{text-align:center;font-size:10px;color:#987d8c;padding:15px}
-@media(max-width:390px){.tile{width:29px;height:43px;font-size:16px}.table{padding:8px}.center{width:68%}}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f7f5ef;
+  color: #343b35;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 10vw, 58px);
+  font-weight: normal;
+  letter-spacing: -2px;
+  margin: 0;
+  color: #39483d;
+}
+
+.tagline {
+  margin: 13px 0 0;
+  color: #85877e;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+}
+
+main {
+  width: min(100% - 36px, 540px);
+  margin: 25px auto 50px;
+}
+
+.welcome {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  margin: 0 0 28px;
+  color: #59675a;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.menu-button {
+  min-height: 125px;
+  padding: 22px 12px;
+  border: 1px solid #e2dfd5;
+  border-radius: 17px;
+  background: #fffefa;
+  color: #39483d;
+  text-align: center;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+
+.menu-button:active {
+  transform: scale(.97);
+  background: #eeeee5;
+}
+
+.menu-button .symbol {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: #899987;
+  margin-bottom: 12px;
+}
+
+.menu-button strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: normal;
+}
+
+.menu-button small {
+  display: block;
+  margin-top: 7px;
+  color: #92938a;
+  font-size: 12px;
+}
+
+.extras {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 32px 0;
+}
+
+.extras button {
+  border: 0;
+  background: none;
+  color: #737c70;
+  font-size: 13px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.message {
+  display: none;
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 13px;
+  background: #eeeee6;
+  color: #59675a;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.message.show { display: block; }
+
+footer {
+  text-align: center;
+  color: #aaa99f;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 12px 0 30px;
+}
+
+@media (max-width: 360px) {
+  .menu { gap: 10px; }
+  .menu-button { min-height: 115px; }
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Mahjology</h1>
-<p>A little mahjong magic ♡</p>
+  <h1 class="logo">Mahjology</h1>
+  <p class="tagline">Your Table. Your Game. Your Style.</p>
 </header>
+
 <main>
-<div class="topbar">
-<span>AMERICAN MAHJONG · PRACTICE TABLE</span>
-<span id="remaining">Wall: 152</span>
-</div>
-<div class="table">
-<div class="seat">NORTH · OPPONENT</div>
-<div class="wall" id="northWall"></div>
-<div class="middle">
-<div class="side">WEST · OPPONENT</div>
-<div class="center">
-<h3>♡ The Mahjong Garden ♡</h3>
-<div style="font-size:10px;margin-bottom:8px">DISCARD AREA</div>
-<div class="discards" id="discards"></div>
-</div>
-<div class="side">EAST · OPPONENT</div>
-</div>
-<div class="wall" id="southWall"></div>
-<div class="seat">YOU · SOUTH</div>
-</div>
-<div class="rackarea">
-<div class="racktitle"><span>YOUR RACK</span><span id="handCount">13 tiles</span></div>
-<div class="rack" id="rack"></div>
-</div>
-<div class="controls">
-<button class="primary" onclick="drawTile()">Draw tile</button>
-<button onclick="discardTile()">Discard selected</button>
-<button onclick="sortHand()">Sort hand</button>
-<button onclick="newHand()">New hand</button>
-</div>
-<div class="status" id="status">Select a tile, then discard it. Draw when you're ready!</div>
+  <h2 class="welcome">What would you like to play?</h2>
+
+  <section class="menu">
+    <button class="menu-button" onclick="showMessage('Play')">
+      <span class="symbol">✧</span>
+      <strong>Play</strong>
+      <small>Start a game</small>
+    </button>
+
+    <button class="menu-button" onclick="showMessage('Practice')">
+      <span class="symbol">◇</span>
+      <strong>Practice</strong>
+      <small>Play solo</small>
+    </button>
+
+    <button class="menu-button" onclick="showMessage('Siamese')">
+      <span class="symbol">Ⅱ</span>
+      <strong>Siamese</strong>
+      <small>Two-player mode</small>
+    </button>
+
+    <button class="menu-button" onclick="showMessage('My Table')">
+      <span class="symbol">❖</span>
+      <strong>My Table</strong>
+      <small>Make it yours</small>
+    </button>
+  </section>
+
+  <nav class="extras">
+    <button onclick="showMessage('Hand Card')">Hand Card</button>
+    <button onclick="showMessage('Tile Collection')">Tile Collection</button>
+    <button onclick="showMessage('Settings')">Settings</button>
+  </nav>
+
+  <div class="message" id="message">
+    <strong id="messageTitle"></strong>
+    <br>
+    This feature is coming as we build Mahjology.
+  </div>
 </main>
-<footer>Mahjology · Your table, your tiles, your game.</footer>
+
+<footer>MAHJONG, YOUR WAY</footer>
+
 <script>
-const faces=[
-["1","●"],["2","●"],["3","●"],["4","●"],["5","●"],["6","●"],["7","●"],["8","●"],["9","●"],
-["1","竹"],["2","竹"],["3","竹"],["4","竹"],["5","竹"],["6","竹"],["7","竹"],["8","竹"],["9","竹"],
-["1","萬"],["2","萬"],["3","萬"],["4","萬"],["5","萬"],["6","萬"],["7","萬"],["8","萬"],["9","萬"],
-["E","風"],["S","風"],["W","風"],["N","風"],["中","龍"],["發","龍"],["白","龍"],
-["🌸","花"],["🌼","花"],["🀄","JOKER"]
-];
-let hand=[],wall=[],discards=[],selected=-1;
-function makeWall(){let a=[];faces.forEach(f=>{for(let i=0;i<(f[1]==="花"?1:4);i++)a.push([...f])});return a.sort(()=>Math.random()-.5)}
-function newHand(){
-wall=makeWall();hand=[];discards=[];selected=-1;
-for(let i=0;i<13;i++)hand.push(wall.pop());
-render();message("New hand started. Good luck! ♡");
+function showMessage(name) {
+  document.getElementById("messageTitle").textContent = name;
+  document.getElementById("message").classList.add("show");
 }
-function render(){
-document.getElementById("rack").innerHTML=hand.map((t,i)=>
-`<div class="tile ${i===selected?'selected':''}" onclick="selectTile(${i})">${t[0]}<small>${t[1]}</small></div>`).join("");
-document.getElementById("discards").innerHTML=discards.slice(-12).map(t=>
-`<div class="tile">${t[0]}<small>${t[1]}</small></div>`).join("");
-document.getElementById("handCount").textContent=hand.length+" tiles";
-document.getElementById("remaining").textContent="Wall: "+wall.length;
-}
-function selectTile(i){selected=i;render();message("Tile selected. Tap Discard selected when ready.");}
-function drawTile(){
-if(!wall.length){message("The wall is empty! Start a new hand.");return}
-if(hand.length>=14){message("You already have 14 tiles. Discard one first.");return}
-hand.push(wall.pop());selected=-1;render();message("You drew a tile!");
-}
-function discardTile(){
-if(selected<0){message("Tap a tile in your rack first.");return}
-discards.push(hand.splice(selected,1)[0]);selected=-1;render();message("Tile discarded!");
-}
-function sortHand(){
-hand.sort((a,b)=>faces.indexOf(a)-faces.indexOf(b));selected=-1;render();message("Your rack is sorted!");
-}
-function message(s){document.getElementById("status").textContent=s}
-function makeWalls(){
-["northWall","southWall"].forEach(id=>{
-document.getElementById(id).innerHTML=Array.from({length:18},()=>"<span></span>").join("");
-});
-}
-makeWalls();newHand();
 </script>
+
 </body>
 </html>
